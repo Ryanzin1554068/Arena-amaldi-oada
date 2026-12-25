@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Arena Amaldiçoada</title>
 <meta name="description" content="Jogo 3D de ação: exorcize maldições na História, Ondas, Infinito, PvP e 2 contra 2. Instale como app e jogue offline.">
-<meta name="arena-version" content="2026.12.25-qr1">
+<meta name="arena-version" content="2026.12.25-indie1">
 <!-- App instalável (PWA): manifest/ícones/cache ficam em assets/; o app
      instalado abre assets/app.html, que monta este mesmo jogo. Ao editar
      o jogo, nada precisa ser copiado: a atualização chega sozinha. -->
 <link rel="manifest" href="data:application/octet-stream;base64,ewogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwNzA4MTIiLAogICJjYXRlZ29yaWVzIjogWwogICAgImdhbWVzIiwKICAgICJlbnRlcnRhaW5tZW50IgogIF0sCiAgImRlc2NyaXB0aW9uIjogIkpvZ28gM0QgZGUgYcOnw6NvOiBleG9yY2l6ZSBtYWxkacOnw7VlcyBuYSBIaXN0w7NyaWEsIE9uZGFzLCBJbmZpbml0bywgUHZQIGUgMiBjb250cmEgMi4gRnVuY2lvbmEgb2ZmbGluZSBkZXBvaXMgZGUgaW5zdGFsYXIuIiwKICAiZGlyIjogImx0ciIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImRpc3BsYXlfb3ZlcnJpZGUiOiBbCiAgICAiZnVsbHNjcmVlbiIsCiAgICAic3RhbmRhbG9uZSIsCiAgICAibWluaW1hbC11aSIKICBdLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInB1cnBvc2UiOiAiYW55IiwKICAgICAgInNpemVzIjogIjE5MngxOTIiLAogICAgICAic3JjIjogImljb24tMTkyLnBuZyIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0sCiAgICB7CiAgICAgICJwdXJwb3NlIjogImFueSIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInNyYyI6ICJpY29uLTUxMi5wbmciLAogICAgICAidHlwZSI6ICJpbWFnZS9wbmciCiAgICB9LAogICAgewogICAgICAicHVycG9zZSI6ICJtYXNrYWJsZSIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInNyYyI6ICJpY29uLW1hc2thYmxlLTUxMi5wbmciLAogICAgICAidHlwZSI6ICJpbWFnZS9wbmciCiAgICB9CiAgXSwKICAiaWQiOiAiYXBwLmh0bWwiLAogICJsYW5nIjogInB0LUJSIiwKICAibmFtZSI6ICJBcmVuYSBBbWFsZGnDp29hZGEiLAogICJvcmllbnRhdGlvbiI6ICJhbnkiLAogICJzY29wZSI6ICIuLyIsCiAgInNob3J0X25hbWUiOiAiQXJlbmEiLAogICJzdGFydF91cmwiOiAiYXBwLmh0bWwiLAogICJ0aGVtZV9jb2xvciI6ICIjMDcwODEyIiwKICAicHJlZmVyX3JlbGF0ZWRfYXBwbGljYXRpb25zIjogZmFsc2UsCiAgInJlbGF0ZWRfYXBwbGljYXRpb25zIjogWwogICAgewogICAgICAicGxhdGZvcm0iOiAid2ViYXBwIiwKICAgICAgInVybCI6ICJtYW5pZmVzdC53ZWJtYW5pZmVzdCIKICAgIH0KICBdCn0=">
-<meta name="theme-color" content="#070812">
+<meta name="theme-color" content="#14101A">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1497,6 +1497,501 @@
     #trainpanel{ left:auto; width:min(480px,72vw);
       max-height:calc(100dvh - 16px); }
   }
+
+  /* ============================================================
+     IDENTIDADE: tinta sobre papel escuro, selado em cera violeta.
+     Paleta fechada — fundo #14101A, osso #E8DFC8, osso apagado
+     #9A8F7A, violeta #7B4FD0 (selo/seleção/energia), cera
+     #C73E3A (perigo), ouro gasto #C9A227 (recompensa), verde-erva
+     #5FA86B (cura/pronto). Sem gradiente roxo-azul, sem vidro
+     fosco, sem brilho neon: pincelada seca, carimbo e papel.
+     ============================================================ */
+  :root{
+    --ink-bg:#14101A; --ink-paper:#1D1826; --ink-paper2:#241D31;
+    --bone:#E8DFC8; --bone-dim:#9A8F7A; --wax:#7B4FD0;
+    --wax-dark:#4A2E85; --cera:#C73E3A; --gold:#C9A227;
+    --herb:#5FA86B; --ink-line:rgba(232,223,200,.28);
+  }
+  html,body{ background:var(--ink-bg); }
+  body{ font-family:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--bone); }
+  /* fibra de papel sobre tudo, bem leve (estática, sem custo por quadro) */
+  body::after{ content:""; position:fixed; inset:0; z-index:66;
+    pointer-events:none; opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.91 0 0 0 0 0.87 0 0 0 0 0.78 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  body.fx-lite::after,body.gfx-no-grain::after{ display:none; }
+  #vignette{ background:radial-gradient(ellipse at 50% 46%,transparent 54%,rgba(8,6,12,.62) 100%); }
+  #grain{ opacity:.05; }
+  button:focus-visible,input:focus-visible,textarea:focus-visible{
+    outline:2.5px solid var(--gold); outline-offset:2px; }
+  .overlay{ scrollbar-color:rgba(154,143,122,.65) transparent; }
+
+  /* ---------- véus e telas ---------- */
+  .overlay{ background:rgba(20,16,26,.82); }
+  #startscreen{ background:linear-gradient(90deg,rgba(20,16,26,.92) 0%,
+    rgba(20,16,26,.78) 46%,rgba(20,16,26,.34) 78%,rgba(20,16,26,.18) 100%); }
+  #devicescreen,#rotate{ background:var(--ink-bg); }
+  #pausescreen{ background:rgba(16,12,22,.9); }
+  #endscreen{ background:rgba(16,12,22,.78); }
+  .menuscreen.on{ animation:inkIn .22s ease-out both; }
+  @keyframes inkIn{ from{ opacity:0; transform:translateY(7px); }
+    to{ opacity:1; transform:none; } }
+
+  /* ---------- selo de cera e título ---------- */
+  .seal{ background:var(--wax); border:none; color:var(--bone);
+    border-radius:47% 53% 52% 48%/58% 55% 45% 42%;
+    box-shadow:0 3px 0 var(--wax-dark),0 10px 24px rgba(0,0,0,.55);
+    text-shadow:0 1px 2px rgba(0,0,0,.55); animation:none; }
+  #screen-main{ align-items:flex-start; text-align:left;
+    padding-left:clamp(6px,6vw,84px); }
+  #screen-main .seal{ margin:0 0 14px 4px; }
+  #screen-main h1.title,h1.title{ font-family:Georgia,"Palatino Linotype","Times New Roman",serif;
+    font-style:normal; font-weight:700; color:var(--bone);
+    letter-spacing:.06em; transform:rotate(-.6deg); transform-origin:left center;
+    text-shadow:0 3px 0 rgba(0,0,0,.65); animation:none; }
+  h1.title .accent{ color:var(--bone); }
+  .titlebrush{ background:var(--wax); opacity:.92; margin:14px 0 0 2px;
+    clip-path:polygon(0 46%,3% 18%,38% 30%,72% 8%,97% 22%,100% 52%,94% 82%,55% 70%,18% 92%,2% 74%); }
+  .mainmenu{ align-items:flex-start; }
+  .menufoot{ font-family:Georgia,"Times New Roman",serif; font-style:italic;
+    color:var(--bone-dim); text-shadow:0 2px 6px #000; }
+  .menuver{ color:var(--bone-dim); }
+  .screenhead{ font-family:Georgia,"Palatino Linotype","Times New Roman",serif;
+    color:var(--bone); letter-spacing:.26em; transform:rotate(-.5deg);
+    text-shadow:0 3px 0 rgba(0,0,0,.6); }
+  .screenhead::after{ content:""; display:block; width:120px; height:6px;
+    margin:8px auto 0; background:var(--wax); opacity:.85;
+    clip-path:polygon(0 50%,6% 15%,94% 8%,100% 48%,93% 85%,8% 92%); }
+  .kicker,.qlabel,.sectionlabel,.duellabel,.creatorlabel{
+    font-family:Georgia,"Times New Roman",serif; color:var(--bone-dim);
+    letter-spacing:.24em; text-shadow:0 2px 6px #000; }
+  .subtitle{ color:var(--bone); text-shadow:0 2px 6px #000; }
+  .howto{ background:rgba(29,24,38,.88); border:1.5px solid var(--ink-line);
+    border-radius:3px 12px 4px 10px; color:var(--bone);
+    box-shadow:5px 6px 0 rgba(0,0,0,.35); text-shadow:none; }
+  .howto b{ color:var(--gold); }
+
+  /* ---------- itens escritos: pincelada seca + selo ---------- */
+  .menuitem,.modecard,.charcard,.backitem,.tabbtn{
+    font-family:Georgia,"Palatino Linotype","Times New Roman",serif;
+    color:var(--bone-dim); text-shadow:0 2px 8px #000;
+    transition:transform .12s ease,color .12s ease; }
+  .menuitem{ text-align:left; }
+  .menuitem::before,.modecard::before,.charcard::before,.tabbtn::before{
+    background:rgba(123,79,208,.52);
+    clip-path:polygon(0 44%,2.5% 16%,30% 28%,64% 10%,96% 18%,100% 50%,95% 84%,58% 72%,22% 94%,3% 78%);
+    transition:opacity .12s ease,transform .12s ease; }
+  .menuitem:hover,.menuitem:focus-visible,.menuitem:active,
+  .modecard:hover,.modecard:focus-visible,.modecard.active,
+  .charcard:hover,.charcard:focus-visible,.charcard.active,
+  .tabbtn:hover,.tabbtn:focus-visible,.tabbtn.active{
+    color:var(--bone); transform:scale(1.035); letter-spacing:inherit;
+    text-shadow:0 2px 8px #000; }
+  .menuitem:hover,.menuitem:focus-visible{ letter-spacing:.14em; }
+  .backitem:hover,.backitem:focus-visible,.backitem:active{
+    color:var(--bone); text-shadow:0 2px 8px #000; }
+  .modecard,.charcard{ text-align:left; }
+  .moderow,.charrow{ align-items:stretch; }
+  .modecard .mname,.charcard .cname{ color:inherit; }
+  .modecard .mdesc,.charcard .ctitle{ font-family:system-ui,sans-serif;
+    color:var(--bone-dim); font-weight:600; }
+  .modecard.active::after,.charcard.active::after{ content:"";
+    position:absolute; right:14px; top:50%; width:15px; height:15px;
+    transform:translateY(-50%) rotate(-8deg); background:var(--wax);
+    border:1.5px solid rgba(232,223,200,.75);
+    border-radius:47% 53% 52% 48%/58% 55% 45% 42%;
+    box-shadow:0 2px 0 var(--wax-dark); }
+  .charcard{ justify-content:flex-start; }
+  .charcard .cdot,.stylebtn .cdot{ border-radius:47% 53% 52% 48%/58% 55% 45% 42%;
+    box-shadow:0 2px 0 rgba(0,0,0,.5); border:1.5px solid rgba(232,223,200,.55); }
+  .charcard .clvl{ color:var(--gold); font-family:system-ui,sans-serif; }
+  .menuitem.playitem{ color:var(--bone); }
+  .menuitem.playitem::before{ opacity:.9; background:var(--wax); }
+  .micon2{ display:inline-flex; width:30px; height:30px; margin-right:12px;
+    vertical-align:-6px; color:var(--bone-dim); }
+  .modecard.active .micon2,.modecard:hover .micon2{ color:var(--bone); }
+  .micon2 svg{ width:100%; height:100%; }
+  /* nota de página do modo escolhido */
+  #modenote{ width:min(600px,100%); margin:14px auto 4px; text-align:left;
+    font-family:Georgia,"Times New Roman",serif; font-style:italic;
+    font-size:17px; line-height:1.45; color:var(--bone);
+    background:rgba(29,24,38,.9); border:1.5px solid var(--ink-line);
+    border-radius:3px 12px 4px 10px; padding:12px 16px 12px 20px;
+    transform:rotate(-.4deg); box-shadow:5px 6px 0 rgba(0,0,0,.35);
+    position:relative; }
+  #modenote::before{ content:""; position:absolute; left:-8px; top:14px;
+    width:17px; height:17px; background:var(--wax);
+    border:1.5px solid rgba(232,223,200,.7);
+    border-radius:47% 53% 52% 48%/58% 55% 45% 42%; }
+  #modenote b{ font-style:normal; letter-spacing:.08em; color:var(--gold);
+    font-size:13px; display:block; margin-bottom:2px; }
+  #recordline{ color:var(--gold); text-shadow:0 2px 6px #000; }
+
+  /* ---------- botões de papel ---------- */
+  .qbtn,.tbtn,.fbtn,.gfxbtn,.duelbtn,.menubtn,.fsbtn,.dlgbtn,.tutbtn,
+  .ctrlsel,.arenacard,.stylebtn,.kitbtn,.keybindrow,.attrbtn{
+    font-family:inherit; color:var(--bone); background:var(--ink-paper);
+    border:1.5px solid var(--ink-line);
+    border-radius:3px 11px 4px 9px; box-shadow:3px 4px 0 rgba(0,0,0,.35);
+    text-shadow:none; transition:transform .1s ease,background .12s ease; }
+  .qbtn:active,.tbtn:active,.fbtn:active,.gfxbtn:active,.duelbtn:active,
+  .menubtn:active,.fsbtn:active,.dlgbtn:active,.tutbtn:active{
+    transform:translate(2px,2px) scale(.98); box-shadow:1px 1px 0 rgba(0,0,0,.35);
+    background:var(--ink-paper2); }
+  .qbtn.active,.tbtn.active,.fbtn.active,.gfxbtn.active,.duelbtn:not(.alt),
+  .arenacard.active,.stylebtn.active,.kitbtn.active{
+    background:var(--wax); border-color:rgba(232,223,200,.8); color:var(--bone);
+    box-shadow:3px 4px 0 var(--wax-dark); }
+  .duelbtn.alt{ background:var(--ink-paper); border-color:var(--ink-line); }
+  .bigbtn{ font-family:Georgia,"Palatino Linotype","Times New Roman",serif;
+    font-style:normal; letter-spacing:.14em; color:var(--bone);
+    background:var(--wax); border:2px solid rgba(232,223,200,.85);
+    border-radius:4px 14px 5px 12px;
+    box-shadow:0 5px 0 var(--wax-dark),0 14px 30px rgba(0,0,0,.5);
+    text-shadow:0 1px 2px rgba(0,0,0,.5); }
+  .bigbtn:active{ transform:translateY(3px) scale(.98);
+    box-shadow:0 2px 0 var(--wax-dark); }
+  .menubtn{ font-family:Georgia,"Times New Roman",serif; letter-spacing:.05em; }
+  #creator-save:not(:disabled){ background:var(--wax);
+    border-color:rgba(232,223,200,.85); color:var(--bone);
+    box-shadow:3px 4px 0 var(--wax-dark); }
+  .qinfo,.appstatus{ color:var(--bone-dim); text-shadow:0 2px 6px #000; }
+  .gfxname{ color:var(--bone); text-shadow:none; }
+  .gfxdesc{ color:var(--bone-dim); }
+  .gfxval{ color:var(--gold); text-shadow:none; }
+  .gfxrow{ border-bottom:1px dashed rgba(154,143,122,.35); }
+  /* sliders com losango de tinta */
+  input[type="range"]{ accent-color:var(--wax); }
+  input[type="range"]::-webkit-slider-runnable-track{ height:4px;
+    background:rgba(154,143,122,.55); border-radius:2px; }
+  input[type="range"]::-webkit-slider-thumb{ -webkit-appearance:none;
+    width:20px; height:20px; margin-top:-8px; background:var(--bone);
+    border:2.5px solid var(--wax); border-radius:3px;
+    transform:rotate(45deg); box-shadow:2px 2px 0 rgba(0,0,0,.4); }
+  input[type="range"]::-moz-range-track{ height:4px;
+    background:rgba(154,143,122,.55); }
+  input[type="range"]::-moz-range-thumb{ width:16px; height:16px;
+    background:var(--bone); border:2.5px solid var(--wax);
+    border-radius:3px; transform:rotate(45deg); }
+
+  /* ---------- painéis de papel ---------- */
+  .appcard,.creatorpanel,#duelpanel,#duel2panel,#qrreaderwrap,#dialogue,
+  #tutorialcard,.tutpanel,#trainpanel,#btneditor,#updatetoast,
+  #unlocktoast,.profilebox,.storyroute,#chardetail,#dailycard{
+    background:rgba(29,24,38,.94); border:1.5px solid var(--ink-line);
+    border-radius:4px 14px 5px 12px; color:var(--bone);
+    box-shadow:6px 7px 0 rgba(0,0,0,.35); text-shadow:none; }
+  .appcard h3{ font-family:Georgia,"Times New Roman",serif; color:var(--bone);
+    text-shadow:none; }
+  .appcard p,.appcard li{ color:var(--bone); text-shadow:none; }
+  .appcard b{ color:var(--gold); }
+  #updatetoast button{ background:var(--wax); color:var(--bone);
+    border:1.5px solid rgba(232,223,200,.8); border-radius:3px 11px 4px 9px; }
+  #updatetoast button.alt{ background:var(--ink-paper); color:var(--bone-dim);
+    border-color:var(--ink-line); }
+  #unlocktoast .ut-title{ color:var(--gold); }
+  #unlocktoast .ut-name{ font-family:Georgia,"Times New Roman",serif;
+    font-style:normal; color:var(--bone); }
+  #unlocktoast .ut-desc{ color:var(--bone-dim); }
+  #dlg-name{ font-family:Georgia,"Times New Roman",serif; letter-spacing:.12em; }
+  #dlg-text{ color:var(--bone); }
+  #trainpanel h3,#trainpanel .trainrow>span{ color:var(--bone); }
+  #trainpanel .trainhead{ border-bottom:1.5px dashed rgba(154,143,122,.4); }
+  #trainpanel .trainhandle{ background:var(--bone-dim); }
+  #trainpanel .trainclose-x{ background:var(--cera); color:var(--bone);
+    border:1.5px solid rgba(232,223,200,.7); border-radius:3px 11px 4px 9px; }
+  #btn-training{ background:var(--ink-paper); color:var(--bone);
+    border:1.5px solid var(--ink-line); border-radius:3px 11px 4px 9px; }
+  .editorhint{ color:var(--bone); }
+  .editorhint.small,.sliderrow{ color:var(--bone-dim); }
+  .sliderrow b{ color:var(--gold); }
+  body.editing .abtn,body.editing #pausebtn,body.editing #cambtn,
+  body.editing #joyhint{ outline:2px dashed rgba(201,162,39,.9); }
+
+  /* ---------- abertura Mobile/PC ---------- */
+  #devicescreen .deviceq{ font-family:Georgia,"Palatino Linotype","Times New Roman",serif;
+    color:var(--bone); transform:rotate(-.5deg);
+    text-shadow:0 3px 0 rgba(0,0,0,.6); }
+  #devicescreen .devicesub{ color:var(--bone-dim); }
+  .devicebtn{ font-family:Georgia,"Palatino Linotype","Times New Roman",serif;
+    color:var(--bone); background:var(--ink-paper);
+    border:2px solid var(--ink-line); border-radius:5px 18px 6px 15px;
+    box-shadow:6px 7px 0 rgba(0,0,0,.4); text-shadow:none;
+    transition:transform .12s ease,border-color .12s ease; }
+  .devicebtn:hover,.devicebtn:focus-visible{ transform:translateY(-3px) rotate(-.4deg);
+    border-color:rgba(232,223,200,.85); box-shadow:6px 9px 0 rgba(0,0,0,.4);
+    outline:none; }
+  .devicebtn:active{ transform:scale(.97); }
+  .devicebtn .dicon{ color:var(--bone); filter:none; }
+  .devicebtn .ddesc{ font-family:system-ui,sans-serif; color:var(--bone-dim); }
+  .suggestbadge{ background:var(--gold); color:#241A05; border:none;
+    border-radius:47% 53% 52% 48%/58% 55% 45% 42%;
+    box-shadow:0 2px 0 rgba(0,0,0,.45); transform:translateX(-50%) rotate(-3deg);
+    font-family:Georgia,"Times New Roman",serif; letter-spacing:.12em; }
+
+  /* ---------- seleção / criador / recompensas ---------- */
+  #chardetail{ text-align:left; }
+  .charbig{ font-family:Georgia,"Times New Roman",serif; font-style:normal;
+    text-shadow:0 2px 0 rgba(0,0,0,.6); }
+  .phrase{ font-family:Georgia,"Times New Roman",serif; font-style:italic;
+    color:var(--bone-dim); }
+  .attrk{ color:var(--bone-dim); }
+  .attrtrack,.catrack,.xptrack{ background:rgba(154,143,122,.25);
+    border:1px solid rgba(232,223,200,.3); border-radius:2px; }
+  .attrfill,.cafill,.xpfill{ border-radius:1px; box-shadow:none; }
+  .attrtotal .attrv,#creator-points{ color:var(--gold); }
+  .calabel,.caval{ color:var(--bone); }
+  #creator-name{ background:var(--ink-bg); color:var(--bone);
+    border:1.5px solid var(--ink-line); border-radius:3px 11px 4px 9px; }
+  #creator-name:focus{ border-color:var(--bone); box-shadow:none; }
+  #creator-status{ color:var(--bone-dim); }
+  .stylebtn b,.kitbtn b{ font-family:Georgia,"Times New Roman",serif;
+    letter-spacing:.04em; }
+  .stylebtn small,.kitbtn small{ color:var(--bone-dim); }
+  .arenacard .aname{ font-family:Georgia,"Times New Roman",serif;
+    font-style:normal; letter-spacing:.05em; }
+  .arenacard .adesc{ color:var(--bone-dim); }
+  .arenacard .adot{ height:26px; border-radius:3px 8px 3px 7px;
+    border:1.5px solid rgba(232,223,200,.35);
+    background-image:repeating-linear-gradient(90deg,rgba(10,8,14,.85) 0 9px,transparent 9px 15px,rgba(10,8,14,.7) 15px 21px,transparent 21px 30px);
+    background-position:bottom; background-size:100% 62%; background-repeat:no-repeat; }
+  .rewarditem,.achrow{ background:rgba(29,24,38,.9);
+    border:1.5px solid var(--ink-line); border-radius:3px 11px 4px 9px;
+    color:var(--bone); box-shadow:3px 4px 0 rgba(0,0,0,.3); }
+  .rewardhead{ font-family:Georgia,"Times New Roman",serif; color:var(--bone); }
+  .upcard{ background:var(--ink-paper); border:2px solid var(--ink-line);
+    border-radius:5px 16px 6px 13px; color:var(--bone);
+    box-shadow:6px 7px 0 rgba(0,0,0,.4); text-shadow:none; }
+  .upcard::after{ display:none; }
+  .upcard:hover,.upcard:focus-visible{ transform:translateY(-4px) rotate(-.5deg);
+    outline:none; }
+  .upcard .upname{ font-family:Georgia,"Times New Roman",serif; font-style:normal; }
+  .upcard .updesc{ color:var(--bone-dim); }
+  .upcard.rarity-comum{ color:var(--bone-dim); }
+  .upcard.rarity-rara{ color:var(--bone); border-color:var(--wax); box-shadow:6px 7px 0 var(--wax-dark); }
+  .upcard.rarity-épica{ color:var(--gold); border-color:var(--gold); box-shadow:6px 7px 0 rgba(0,0,0,.45); }
+
+  /* ---------- salas QR em papel ---------- */
+  .duelstep{ background:var(--ink-bg); border:1.5px dashed rgba(154,143,122,.45);
+    border-radius:3px 10px 4px 8px; color:var(--bone-dim); }
+  .duelstep svg{ color:var(--bone); filter:none; }
+  .duelstep b{ color:var(--bone); font-family:Georgia,"Times New Roman",serif; }
+  #duelpanel textarea,#duel2panel textarea{ background:var(--ink-bg);
+    color:var(--bone); border:1.5px solid var(--ink-line);
+    border-radius:3px 11px 4px 9px; }
+  #duelqrcanvas,#duel2qrcanvas{ border:7px solid var(--bone);
+    border-radius:4px; box-shadow:6px 7px 0 rgba(0,0,0,.4); }
+  #duelqrpart,#duel2qrpart{ font-family:Georgia,"Times New Roman",serif;
+    color:var(--bone); }
+  #duelqrhint,#duel2qrhint,.qrprivacy{ color:var(--bone-dim); }
+  #duelstatus,#duel2status,#qrreaderstatus{ color:var(--bone); }
+  #qrreaderframe{ border:2px solid var(--ink-line); border-radius:4px 14px 5px 12px; }
+
+  /* ---------- HUD de tinta ---------- */
+  .barlabel{ font-family:Georgia,"Times New Roman",serif; letter-spacing:.1em;
+    color:var(--bone); text-shadow:0 2px 4px #000; }
+  .bar{ background:rgba(14,11,19,.78); border:1.5px solid rgba(232,223,200,.6);
+    border-radius:2px; box-shadow:2px 3px 0 rgba(0,0,0,.45); }
+  .bar::after{ background:repeating-linear-gradient(90deg,transparent 0 26px,rgba(10,8,14,.5) 26px 28px); }
+  #hpbar,#enbar,#guardbar{ transform:none; }
+  #hpbar{ height:15px; }
+  #hpfill{ background:var(--bone); }
+  #hpbar.low .fill{ background:var(--cera); }
+  #hpheal{ background:var(--herb); }
+  #enbar{ height:6px; width:82%; border-color:rgba(232,223,200,.4); }
+  #enfill{ background:var(--wax); }
+  #enbar.full{ border-color:var(--bone); box-shadow:0 0 0 1.5px var(--wax),2px 3px 0 rgba(0,0,0,.45);
+    animation:none; }
+  #guardfill{ background:#8FA3B8; }
+  #guardbar.broken #guardfill{ background:var(--cera); }
+  #rivalhpbar .fill,#rivalhpfill{ background:var(--cera); }
+  #rivalenfill{ background:var(--wax); }
+  #partnerfill{ background:var(--herb); }
+  #rival2fill{ background:var(--cera); }
+  .healicon{ color:var(--herb); }
+  #waveinfo{ font-family:Georgia,"Times New Roman",serif; color:var(--bone);
+    text-shadow:0 2px 4px #000; }
+  #timer,#pvptimer{ font-family:Georgia,"Times New Roman",serif;
+    color:var(--bone); font-variant-numeric:tabular-nums; }
+  #pointsinfo{ color:var(--gold); }
+  #bossname{ font-family:Georgia,"Times New Roman",serif; color:var(--bone);
+    letter-spacing:.18em; text-shadow:0 2px 4px #000; }
+  #bossbar .bar{ border-color:rgba(199,62,58,.85); }
+  #bossfill{ background:var(--cera); }
+  #objective{ background:rgba(29,24,38,.9); border:1.5px solid var(--ink-line);
+    border-radius:3px 11px 4px 9px; color:var(--gold); text-shadow:none;
+    transform:translateX(-50%) rotate(-.4deg); }
+  #banner{ font-family:Georgia,"Palatino Linotype","Times New Roman",serif;
+    font-style:normal; letter-spacing:.08em; color:var(--bone);
+    text-shadow:0 4px 0 rgba(0,0,0,.65); }
+  #banner.domain{ color:#CDBCF2; text-shadow:0 4px 0 rgba(0,0,0,.65); }
+  #banner.show{ animation:inkBanner .22s ease-out both; }
+  @keyframes inkBanner{ from{ opacity:0; transform:scale(1.14) rotate(-1deg); }
+    to{ opacity:1; transform:scale(1) rotate(-.4deg); } }
+  #combo{ font-family:Georgia,"Times New Roman",serif; font-style:normal;
+    color:var(--bone); text-shadow:0 3px 0 rgba(0,0,0,.65);
+    transform:rotate(-1deg); }
+  #combo small{ color:var(--bone-dim); font-family:system-ui,sans-serif;
+    font-weight:700; }
+  #combo::after{ background:var(--gold); box-shadow:none; border-radius:1px; }
+  #combo .rank{ font-family:Georgia,"Times New Roman",serif; color:var(--bone);
+    background:var(--wax); border:2px solid rgba(232,223,200,.8);
+    border-radius:47% 53% 52% 48%/58% 55% 45% 42%;
+    padding:2px 12px; transform:rotate(-7deg); -webkit-text-stroke:0;
+    text-shadow:0 1px 2px rgba(0,0,0,.5);
+    box-shadow:0 3px 0 var(--wax-dark); }
+  .dmg{ font-family:Georgia,"Times New Roman",serif; font-style:normal;
+    color:var(--bone); -webkit-text-stroke:0;
+    text-shadow:0 2px 0 rgba(0,0,0,.75); }
+  .dmg.big,.dmg.crit{ color:var(--gold); text-shadow:0 2px 0 rgba(0,0,0,.75); }
+  .dmg.hurt{ color:#E88B87; }
+  .dmg.heal{ color:#9CCBAA; text-shadow:0 2px 0 rgba(0,0,0,.75); }
+  #techname{ font-family:Georgia,"Times New Roman",serif; color:var(--bone);
+    text-shadow:0 2px 4px #000; }
+  #camtoast,#plockhint,#caption{ background:rgba(29,24,38,.92);
+    border:1.5px solid var(--ink-line); border-radius:3px 11px 4px 9px;
+    color:var(--bone); text-shadow:none; }
+  #fpscounter{ font-family:Georgia,"Times New Roman",serif; color:var(--bone);
+    background:none; border:none; box-shadow:none;
+    text-shadow:0 2px 4px #000; font-variant-numeric:tabular-nums; }
+  #crosshair::before,#crosshair::after{ background:var(--bone);
+    box-shadow:0 1px 3px #000; }
+
+  /* botões de luta: círculos de tinta */
+  .abtn{ background:rgba(20,16,26,.74); border:2px solid rgba(232,223,200,.55);
+    border-radius:48% 52% 51% 49%/52% 48% 52% 48%;
+    box-shadow:3px 4px 0 rgba(0,0,0,.45); color:var(--bone); }
+  .abtn::after{ display:none; }
+  .abtn:active,.abtn.pressed{ background:rgba(123,79,208,.85);
+    border-color:var(--bone); }
+  .abtn .lbl{ color:var(--bone); letter-spacing:.08em; }
+  #btn-attack{ border-color:rgba(201,162,39,.9);
+    box-shadow:3px 4px 0 rgba(0,0,0,.45); }
+  #btn-ult.ready{ border-color:var(--bone); animation:ultStamp .55s ease-in-out infinite alternate; }
+  @keyframes ultStamp{ from{ box-shadow:0 0 0 2px rgba(123,79,208,.9),3px 4px 0 rgba(0,0,0,.45); }
+    to{ box-shadow:0 0 0 5px rgba(123,79,208,.55),3px 4px 0 rgba(0,0,0,.45); } }
+  #btn-energy.channeling{ border-color:var(--herb);
+    box-shadow:0 0 0 3px rgba(95,168,107,.6),3px 4px 0 rgba(0,0,0,.45); }
+  #btn-guard.guarding{ border-color:var(--bone);
+    box-shadow:0 0 0 3px rgba(232,223,200,.45),3px 4px 0 rgba(0,0,0,.45); }
+  #btn-special.ready{ box-shadow:0 0 0 3px rgba(199,62,58,.55),3px 4px 0 rgba(0,0,0,.45); }
+  #pausebtn,#cambtn,#btn-shiftlock,#lockbtn{
+    background:rgba(20,16,26,.78); border:2px solid rgba(232,223,200,.55);
+    border-radius:4px 12px 5px 10px; color:var(--bone);
+    box-shadow:3px 4px 0 rgba(0,0,0,.45); }
+  #pausebtn:active,#cambtn:active{ background:var(--wax); }
+  #btn-emote{ background:rgba(20,16,26,.8); color:var(--bone);
+    border:2px solid rgba(201,162,39,.85);
+    border-radius:4px 13px 5px 11px; box-shadow:3px 4px 0 rgba(0,0,0,.45);
+    font-family:Georgia,"Times New Roman",serif; letter-spacing:.14em; }
+  #joybase{ border:2px solid rgba(232,223,200,.55);
+    background:rgba(20,16,26,.4); box-shadow:none; }
+  #joyknob{ background:var(--wax); border:2px solid rgba(232,223,200,.8);
+    border-radius:47% 53% 52% 48%/58% 55% 45% 42%;
+    box-shadow:3px 4px 0 rgba(0,0,0,.45); }
+  #joyhint{ border:2px dashed rgba(232,223,200,.5); color:var(--bone-dim);
+    font-family:Georgia,"Times New Roman",serif; letter-spacing:.14em; }
+  #nextwavebtn{ background:var(--gold); color:#241A05;
+    border:2px solid rgba(232,223,200,.85);
+    border-radius:4px 13px 5px 11px; box-shadow:0 4px 0 rgba(0,0,0,.5);
+    font-family:Georgia,"Times New Roman",serif; letter-spacing:.08em; }
+
+  /* ---------- resultado, pausa, tutorial ---------- */
+  .endtitle{ font-family:Georgia,"Palatino Linotype","Times New Roman",serif;
+    font-style:normal; letter-spacing:.06em; color:var(--bone);
+    transform:rotate(-.6deg); text-shadow:0 4px 0 rgba(0,0,0,.65); }
+  .endstats{ color:var(--bone); text-shadow:0 2px 6px #000; }
+  .endstats b{ color:var(--gold); }
+  .endcell{ background:rgba(29,24,38,.92); border:1.5px solid var(--ink-line);
+    border-radius:3px 11px 4px 9px; box-shadow:3px 4px 0 rgba(0,0,0,.35); }
+  .endcell .v{ font-family:Georgia,"Times New Roman",serif; color:var(--bone); }
+  .endcell .k{ color:var(--bone-dim); letter-spacing:.18em; }
+  .recordseal{ background:var(--gold); color:#241A05; border:none;
+    border-radius:47% 53% 52% 48%/58% 55% 45% 42%;
+    font-family:Georgia,"Times New Roman",serif; letter-spacing:.1em;
+    box-shadow:0 3px 0 rgba(0,0,0,.5); transform:rotate(-4deg);
+    display:inline-block; padding:8px 18px; }
+  #endphrase{ font-family:Georgia,"Times New Roman",serif; font-style:italic;
+    font-size:19px; color:var(--bone-dim); margin:2px 0 10px;
+    text-shadow:0 2px 6px #000; }
+  .waxstamp{ display:inline-flex; align-items:center; justify-content:center;
+    width:74px; height:74px; margin:6px auto 10px; background:var(--wax);
+    color:var(--bone); border:2.5px solid rgba(232,223,200,.85);
+    border-radius:47% 53% 52% 48%/58% 55% 45% 42%;
+    font-family:Georgia,"Times New Roman",serif; font-size:38px; font-weight:700;
+    box-shadow:0 4px 0 var(--wax-dark),0 14px 28px rgba(0,0,0,.5);
+    transform:rotate(-8deg); animation:stampIn .3s cubic-bezier(.2,1.6,.4,1) both; }
+  .waxstamp small{ font-size:10px; letter-spacing:.2em; display:block;
+    text-align:center; margin-top:-6px; }
+  @keyframes stampIn{ from{ transform:rotate(-16deg) scale(2.1); opacity:0; }
+    to{ transform:rotate(-8deg) scale(1); opacity:1; } }
+  #tut-title{ font-family:Georgia,"Times New Roman",serif; color:var(--bone); }
+  #tut-text,#tut-sub{ color:var(--bone-dim); }
+  #tut-step{ color:var(--gold); letter-spacing:.2em; }
+  #tut-progress{ background:rgba(154,143,122,.3); border-radius:2px; }
+  #tut-progress-fill{ background:var(--wax); border-radius:2px; }
+  #tut-check{ background:var(--herb); color:#0E2413; border:none;
+    border-radius:47% 53% 52% 48%/58% 55% 45% 42%; }
+  .tutkicker{ color:var(--gold); letter-spacing:.24em;
+    font-family:Georgia,"Times New Roman",serif; }
+  .tutpanel h2{ font-family:Georgia,"Times New Roman",serif; color:var(--bone); }
+  .tutpanel p{ color:var(--bone-dim); }
+  .tutpanel b{ color:var(--bone); }
+  #rotate h2{ font-family:Georgia,"Times New Roman",serif; font-style:normal;
+    color:var(--bone); text-shadow:0 3px 0 rgba(0,0,0,.6); }
+  #rotate p{ color:var(--bone-dim); }
+  .phone{ border-color:var(--bone); box-shadow:6px 7px 0 rgba(0,0,0,.4);
+    border-radius:6px 14px 7px 12px; }
+  .phone::after{ background:var(--wax); }
+  .rotlink{ color:var(--bone-dim); }
+  #replaytag{ font-family:Georgia,"Times New Roman",serif; font-style:normal;
+    color:var(--cera); text-shadow:0 2px 0 rgba(0,0,0,.7); }
+
+  /* pincelada de transição para a luta */
+  #inkwipe{ position:fixed; inset:-6% -12%; z-index:64; pointer-events:none;
+    background:var(--ink-bg); opacity:0;
+    clip-path:polygon(0 12%,18% 4%,46% 10%,74% 2%,100% 9%,100% 88%,78% 97%,48% 90%,20% 98%,0 90%); }
+  #inkwipe.go{ animation:inkWipe .52s ease-in-out both; }
+  @keyframes inkWipe{ 0%{ opacity:0; transform:translateX(-104%) rotate(-1.5deg); }
+    38%{ opacity:1; transform:translateX(0) rotate(-.5deg); }
+    62%{ opacity:1; transform:translateX(0) rotate(-.5deg); }
+    100%{ opacity:0; transform:translateX(104%) rotate(-1.5deg); } }
+
+  /* alto contraste continua mandando */
+  body.hc .bar{ border-color:#fff; background:rgba(0,0,0,.92); }
+  body.hc .abtn{ border-color:#fff; background:rgba(0,0,0,.88); }
+  body.hc #hpfill{ background:#fff; }
+  body.hc .menuitem,body.hc .modecard,body.hc .charcard{ color:#E8DFC8; }
+
+  @media (orientation:portrait) and (max-width:560px){
+    #screen-main{ align-items:center; text-align:center; padding-left:0; }
+    #screen-main .seal{ margin:0 auto 12px; }
+    #screen-main h1.title{ transform-origin:center; }
+    .titlebrush{ margin:12px auto 0; }
+    .mainmenu{ align-items:center; }
+    .menuitem{ text-align:center; }
+    .modecard,.charcard{ text-align:left; }
+    .micon2{ width:24px; height:24px; margin-right:9px; }
+    #modenote{ font-size:15.5px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .menuscreen.on,#banner.show,.waxstamp,#inkwipe.go,#btn-ult.ready{
+      animation:none; }
+  }
+
+
+  .seal{ width:62px; height:62px; }
+  .seal svg{ width:38px; height:38px; display:block; }
+  .devicebtn.suggested{ border-color:var(--gold);
+    box-shadow:6px 7px 0 rgba(0,0,0,.45); }
+  .emoicon svg{ width:18px; height:18px; vertical-align:-3px; }
+  @media (orientation:landscape) and (max-height:520px){
+    .seal{ width:46px; height:46px; } .seal svg{ width:28px; height:28px; } }
+  @media (orientation:portrait) and (max-width:560px){
+    .seal{ width:56px; height:56px; } .seal svg{ width:34px; height:34px; } }
+
+  .tabbtn::before{ left:-7px; right:-7px; }
+  .tabbtn{ padding-left:14px; padding-right:14px; }
 </style>
 </head>
 <body>
@@ -1512,7 +2007,7 @@
 <div id="domainfx"><div class="flash"></div><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="dtext">DOMÍNIO: CATEDRAL INVERTIDA!</div></div>
 <div id="fpscounter" class="hidden">— FPS</div>
 <div class="overlay" id="devicescreen" role="dialog" aria-label="Escolha do aparelho">
-  <div class="seal" aria-hidden="true">呪</div>
+  <div class="seal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M35 9c5 4 7 9 6.4 15-.7 8-7.4 14-16.4 14.6C16 39.2 8.6 33.6 7.4 25.4 6.3 17.8 11 10.6 18.4 8.6"/><path d="M24 6v22M24 28l-7 11M24 28l8 10"/><circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"/></svg></div>
   <div class="deviceq">Você está jogando no celular ou no PC?</div>
   <div class="devicesub">Isso ajusta desempenho e controles. Dá para trocar depois em Configurações → Controles.</div>
   <div class="devicerow">
@@ -1567,7 +2062,7 @@
     <div class="teambar right"><div class="tname" id="rival2name">RIVAL 2</div><div class="bar"><div class="fill" id="rival2fill"></div></div></div>
   </div>
   <div id="objective" class="hidden"></div>
-  <button id="btn-training" class="hidden">TREINO ⚙</button>
+  <button id="btn-training" class="hidden">TREINO</button>
   <button id="nextwavebtn" class="hidden">PRÓXIMA ONDA +100</button>
   <div id="combo"></div>
   <div id="techname"><small>TÉCNICA</small><span id="techname-text"></span></div>
@@ -1639,7 +2134,7 @@
     </button>
   </div>
   <button id="btn-emote" aria-label="Emote: toque para escolher, segure para usar o favorito">
-    <span class="emoicon" aria-hidden="true">★</span>EMOTE
+    <span class="emoicon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M24 5l5.4 12.6L43 19l-10.2 9 3 13.4L24 34.6l-11.8 6.8 3-13.4L5 19l13.6-1.4z"/></svg></span>EMOTE
   </button>
   <div id="tutorialhud" class="hidden" role="status" aria-live="polite">
     <div id="tutorialcard">
@@ -1660,7 +2155,7 @@
 <div class="overlay" id="startscreen">
   <!-- MENU PRINCIPAL: escrito, minimalista (estilo Hollow Knight) com selo violeta -->
   <div class="menuscreen on" id="screen-main">
-    <div class="seal" aria-hidden="true">呪</div>
+    <div class="seal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M35 9c5 4 7 9 6.4 15-.7 8-7.4 14-16.4 14.6C16 39.2 8.6 33.6 7.4 25.4 6.3 17.8 11 10.6 18.4 8.6"/><path d="M24 6v22M24 28l-7 11M24 28l8 10"/><circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"/></svg></div>
     <h1 class="title">ARENA <span class="accent">AMALDIÇOADA</span></h1>
     <div class="titlebrush" aria-hidden="true"></div>
     <nav class="mainmenu" aria-label="Menu principal">
@@ -1672,8 +2167,8 @@
       <button class="menuitem" id="nav-botoes">AJUSTE DE BOTÕES</button>
       <button class="menuitem" id="nav-app">BAIXAR APP</button>
     </nav>
-    <div class="menufoot">Um exorcista. Uma arena. Nenhuma piedade.</div>
-    <div class="menuver" id="menuver">Versão 2026.12.25-qr1</div>
+    <div class="menufoot">Seis selos racharam. O sétimo está chamando pelo seu nome.</div>
+    <div class="menuver" id="menuver">Versão 2026.12.25-indie1</div>
   </div>
 
   <!-- BAIXAR APP: instalação na tela inicial, offline e atualização -->
@@ -1727,7 +2222,7 @@
     <div class="appcard">
       <h3>SEJA HONESTO COMIGO</h3>
       <p>É um <b>app instalável da tela inicial</b> — não é APK, não está na Play Store e não pede permissão de fontes desconhecidas, conta nem pagamento. A primeira instalação e as atualizações precisam de internet; depois, joga offline. Se o seu navegador não instalar, o jogo continua completo pelo link.</p>
-      <p id="app-version">Versão 2026.12.25-qr1</p>
+      <p id="app-version">Versão 2026.12.25-indie1</p>
     </div>
   </div>
 
@@ -1736,15 +2231,15 @@
     <button class="backitem" data-back="main">← VOLTAR</button>
     <div class="screenhead">MODO DE JOGO</div>
     <div class="moderow" id="moderow">
-      <button class="modecard active" data-mode="waves"><div class="mname">ONDAS</div><div class="mdesc">5 ondas de maldições + o Vórtice</div></button>
+      <button class="modecard active" data-mode="waves"><div class="mname">ONDAS</div><div class="mdesc">elas vêm em bandos · 5 ondas + o Vórtice</div></button>
       <button class="modecard" data-mode="infinite"><div class="mname">INFINITO</div><div class="mdesc" id="infdesc">ondas sem fim · recorde</div></button>
       <button class="modecard" data-mode="pvp"><div class="mname">PvP</div><div class="mdesc" id="pvpdesc">duelo 1x1 · melhor de 3</div></button>
-      <button class="modecard" data-mode="duel"><div class="mname">DUELO POR CÓDIGO</div><div class="mdesc">beta · 2 celulares, sem servidor</div></button>
-      <button class="modecard" data-mode="story"><div class="mname">HISTÓRIA</div><div class="mdesc" id="storydesc">Ecos do Sétimo Selo · 6 rotas</div></button>
-      <button class="modecard" data-mode="team"><div class="mname">2 CONTRA 2</div><div class="mdesc">dupla com parceiro IA · melhor de 3</div></button>
-      <button class="modecard" data-mode="duel2"><div class="mname">2 CONTRA 2 ONLINE</div><div class="mdesc">4 pessoas · código/QR · beta</div></button>
-      <button class="modecard" data-mode="training"><div class="mname">TREINO</div><div class="mdesc">alvo livre · sem derrota nem timer</div></button>
-      <button class="modecard" data-mode="tutorial"><div class="mname">TUTORIAL</div><div class="mdesc">aprenda a bater, combar e curar · dá para pular</div></button>
+      <button class="modecard" data-mode="duel"><div class="mname">DUELO POR CÓDIGO</div><div class="mdesc">2 celulares no mesmo Wi-Fi · QR ou código</div></button>
+      <button class="modecard" data-mode="story"><div class="mname">HISTÓRIA</div><div class="mdesc" id="storydesc">o sétimo selo chama pelo seu nome</div></button>
+      <button class="modecard" data-mode="team"><div class="mname">2 CONTRA 2</div><div class="mdesc">você e um parceiro · melhor de 3</div></button>
+      <button class="modecard" data-mode="duel2"><div class="mname">2 CONTRA 2 ONLINE</div><div class="mdesc">4 pessoas, 4 celulares · código/QR</div></button>
+      <button class="modecard" data-mode="training"><div class="mname">TREINO</div><div class="mdesc">o boneco não revida · sem derrota nem timer</div></button>
+      <button class="modecard" data-mode="tutorial"><div class="mname">TUTORIAL</div><div class="mdesc">15 passos e você luta de verdade · dá para pular</div></button>
     </div>
     <div id="duelpanel" class="hidden">
       <b>Duelo por código ou QR Code (beta)</b> — pessoa contra pessoa, sem conta e sem servidor.
@@ -1926,10 +2421,10 @@
     <div id="chardetail"></div>
     <div id="duelstatus2" class="hidden" role="status" aria-live="polite"></div>
     <div class="creatorrow">
-      <button class="qbtn" id="char-emote">★ EMOTE</button>
+      <button class="qbtn" id="char-emote">EMOTE</button>
       <button class="qbtn" id="char-rewards">RECOMPENSAS</button>
     </div>
-    <button class="menuitem playitem" id="playbtn">JOGAR</button>
+    <button class="menuitem playitem" id="playbtn">LUTAR</button>
     <button class="menuitem smallitem" id="fsbtn">TELA CHEIA DEITADA</button>
   </div>
 
@@ -2359,7 +2854,7 @@
         <div class="qrow">
           <button class="qbtn" id="nav-app2">Baixar / instalar app</button>
         </div>
-        <div class="qinfo" id="settings-app-info">Ícone na tela inicial, tela cheia e jogo offline. Versão 2026.12.25-qr1.</div>
+        <div class="qinfo" id="settings-app-info">Ícone na tela inicial, tela cheia e jogo offline. Versão 2026.12.25-indie1.</div>
       </div>
     </div>
   </div>
@@ -7801,13 +8296,13 @@ function updateComboHUD(){
   if(G.combo>=2){
     var rank=comboRank(G.combo);
     if(G.gameMode==="infinite"){
-      c.innerHTML="COMBO "+G.combo+"<small>pontos ×"+
+      c.innerHTML=G.combo+" GOLPES"+"<small>pontos ×"+
         comboMultiplier().toFixed(1).replace(".",",")+"</small>";
     }else if(G.gameMode==="pvp"||G.gameMode==="duel"){
-      c.innerHTML="COMBO "+G.combo+"<small>acertos seguidos</small>";
+      c.innerHTML=G.combo+" GOLPES"+"<small>acertos seguidos</small>";
     }else{
       var mult=1+Math.min(G.combo,24)*0.06;
-      c.innerHTML="COMBO "+G.combo+"<small>energia ×"+mult.toFixed(1).replace(".",",")+"</small>";
+      c.innerHTML=G.combo+" GOLPES"+"<small>energia ×"+mult.toFixed(1).replace(".",",")+"</small>";
     }
     c.innerHTML+=" <span class=\"rank\">"+rank+"</span>";
     c.className="show"+(rank!==lastComboRank&&lastComboRank?" rankup":"");
@@ -8436,11 +8931,11 @@ function doAttack(){
         player.pos.z+Math.cos(player.heading)*1.5,player.heading,1.9,def.color,1);
       AudioSys.swing();
     }else{player.attackQueued=true;
-      player.attackQueueT=Math.min(0.5,player.dashTimer+0.15);}
+      player.attackQueueT=Math.min(0.5,player.dashTimer+0.18);}
     return;
   }
   if(player.attackTimer>0){player.attackQueued=true;
-    player.attackQueueT=Math.min(0.5,player.attackTimer+0.15);return;}
+    player.attackQueueT=Math.min(0.5,player.attackTimer+0.18);return;}
   if(player.comboWindow<=0)player.attackStep=0;
   var step=clamp(player.attackStep,0,6);
   var target=lockTargetValid(G.lockTarget)?G.lockTarget:
@@ -8610,7 +9105,7 @@ function doJump(){
   }
   if(G.mode!=="playing"||player.dead)return;
   if((!player.grounded&&player.coyoteT<=0)||player.dashTimer>0||
-     player.rootT>0||player.hitstunT>0){player.bufJump=0.15;return;}
+     player.rootT>0||player.hitstunT>0){player.bufJump=0.18;return;}
   player.coyoteT=0;
   if(isDuelMode()&&G.pvp&&G.pvp.phase!=="fight")return;
   stopEnergyCharge(player,true);
@@ -8675,11 +9170,11 @@ function doDash(){
   if(isDuelMode()&&G.pvp&&G.pvp.phase!=="fight")return;
   /* Apanhou? ESQUIVA na janela certa vira substituição, mesmo em recarga */
   if(trySubstitutePlayer())return;
-  if(player.hitstunT>0){player.bufDash=0.15;return;}
+  if(player.hitstunT>0){player.bufDash=0.18;return;}
   var airDash=!player.grounded&&player.pos.y>0.25&&!player.airDashUsed;
-  if(player.dashTimer>0){player.bufDash=0.15;return;}
+  if(player.dashTimer>0){player.bufDash=0.18;return;}
   if(!airDash&&(player.dashCooldown>0&&player.dashCharges<=0)){
-    player.bufDash=0.15;return;}
+    player.bufDash=0.18;return;}
   var def=charById(selectedChar);
   var dir=moveVector(_dashTmp);
   if(dir.lengthSq()<0.01){
@@ -9582,7 +10077,7 @@ function doSpecial(){
   if(player.specialCd>0){
     showBanner(def.specialName+" recarregando: "+Math.ceil(player.specialCd)+"s",900);return;
   }
-  if(player.rootT>0||player.hitstunT>0){player.bufSpecial=0.15;return;}
+  if(player.rootT>0||player.hitstunT>0){player.bufSpecial=0.18;return;}
   if(player.energy<def.specialCost){
     showBanner(def.specialName+" pede "+def.specialCost+" de energia — segure ENERGIA para carregar!",1200);return;
   }
@@ -18923,8 +19418,8 @@ function updateCharDetail(){
 function updateMenuInfo(){
   $("infdesc").textContent=infiniteRecord?
     "Recorde: onda "+infiniteRecord.wave+" • "+infiniteRecord.points+" pontos":
-    "ondas sem fim · recorde";
-  $("pvpdesc").textContent="duelo 1x1 · melhor de 3 · "+PVP_DIFFS[Math.min(pvpLadder,3)].name+
+    "sem fim · só até onde você aguenta";
+  $("pvpdesc").textContent="um contra um · melhor de 3 · "+PVP_DIFFS[Math.min(pvpLadder,3)].name+
     (pvpStreak>0?" · sequência "+pvpStreak:"");
   var cards=document.querySelectorAll(".modecard");
   for(var i=0;i<cards.length;i++)
@@ -18935,7 +19430,7 @@ function updateMenuInfo(){
       ?"ESTOU PRONTO":"COMEÇAR 2x2"):
     (selectedMode==="team"?"LUTAR EM DUPLA":
     (selectedMode==="training"?"TREINAR":
-    (selectedMode==="story"?"CONTINUAR HISTÓRIA":"JOGAR")))));
+    (selectedMode==="story"?"CONTINUAR HISTÓRIA":"LUTAR")))));
   $("recordline").textContent=(infiniteRecord?
     "Recorde do Infinito: onda "+infiniteRecord.wave+" • "+infiniteRecord.points+
     " pontos • "+charById(infiniteRecord.charId).name:
@@ -24857,7 +25352,7 @@ startPvPMatch=function(forceRivalChar){
      e atualiza na próxima abertura com internet.
    ============================================================ */
 (function(){
-  var APP_VERSION="2026.12.25-qr1";
+  var APP_VERSION="2026.12.25-indie1";
   var inShell=!!window.__ARENA_APP_SHELL;
   var base=inShell?"":"assets/";
   var indexUrl=inShell?"../index.html":"index.html";
@@ -25173,6 +25668,295 @@ setTimeout(function(){
   });
   try{renderer.compile(scene,camera);}catch(e){}
 },700);
+
+/* ============================================================
+   RODADA "TINTA E CERA" — identidade, voz, som de papel/carimbo,
+   cinzas no ar, hit-stop por peso e diagnóstico em Configurações.
+   Nada removido: só camadas por cima dos sistemas existentes.
+   ============================================================ */
+(function(){
+  "use strict";
+  var lastInkUiAt=0;
+  function inkGain(){ return (typeof AudioSys!=="undefined"&&AudioSys.ctx&&
+    AudioSys.enabled)?(AudioSys.uiGain||AudioSys.sfxGain):null; }
+  function inkNoise(dur,f0,f1,vol,type,delay){
+    var dest=inkGain(); if(!dest)return;
+    var ctx=AudioSys.ctx,t=ctx.currentTime+(delay||0);
+    var src=ctx.createBufferSource(); src.buffer=AudioSys.noiseBuf; src.loop=true;
+    var flt=ctx.createBiquadFilter(); flt.type=type||"bandpass"; flt.Q.value=0.8;
+    flt.frequency.setValueAtTime(f0,t);
+    flt.frequency.exponentialRampToValueAtTime(Math.max(40,f1),t+dur);
+    var g=ctx.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002,vol),t+0.008);
+    g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    src.connect(flt); flt.connect(g); g.connect(dest);
+    src.onended=function(){try{src.disconnect();flt.disconnect();g.disconnect();}catch(e){}};
+    src.start(t); src.stop(t+dur+0.05);
+  }
+  function inkTone(type,f0,f1,dur,vol,delay){
+    var dest=inkGain(); if(!dest)return;
+    var ctx=AudioSys.ctx,t=ctx.currentTime+(delay||0);
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type;
+    o.frequency.setValueAtTime(f0,t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(24,f1),t+dur);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002,vol),t+0.006);
+    g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g); g.connect(dest);
+    o.onended=function(){try{o.disconnect();g.disconnect();}catch(e){}};
+    o.start(t); o.stop(t+dur+0.05);
+  }
+  var inkSfx={
+    paper:function(){ inkNoise(0.13,2600,900,0.10,"bandpass",0);
+      inkNoise(0.09,1500,700,0.05,"bandpass",0.03); },
+    stamp:function(){ inkTone("sine",118,44,0.22,0.34,0);
+      inkNoise(0.1,420,120,0.16,"lowpass",0); },
+    wood:function(){ inkTone("triangle",210,120,0.09,0.16,0);
+      inkNoise(0.05,900,400,0.06,"bandpass",0); },
+    bell:function(){ inkTone("sine",1318,1310,0.7,0.07,0);
+      inkTone("sine",1975,1960,0.45,0.035,0.01); },
+    drum:function(){ inkTone("sine",92,40,0.34,0.4,0);
+      inkNoise(0.16,300,90,0.14,"lowpass",0); }
+  };
+  window.__inkSfx=inkSfx;
+  /* sons de interface: papel, carimbo, madeira, sino e tambor.
+     Nada de bip eletrônico. */
+  if(typeof AudioSys!=="undefined"){
+    AudioSys.ui=function(kind){
+      if(!this.ctx||!this.enabled)return;
+      if(performance.now()-lastInkUiAt<150)return;
+      if(kind==="back")inkSfx.wood();
+      else if(kind==="error")inkSfx.drum();
+      else if(kind==="confirm"){ inkSfx.stamp(); inkSfx.bell(); }
+      else if(kind==="tab"){ inkSfx.paper(); inkSfx.wood(); }
+      else inkSfx.paper();
+    };
+  }
+  document.addEventListener("pointerdown",function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest("button"):null;
+    if(!b||b.disabled)return;
+    if(!b.closest(".overlay,#btneditor,#trainpanel,#dialogue,#updatetoast,#emotewheel"))return;
+    if(typeof AudioSys!=="undefined")AudioSys.init();
+    lastInkUiAt=performance.now();
+    if(b.classList.contains("bigbtn")||b.classList.contains("playitem")||
+       b.classList.contains("devicebtn")){ inkSfx.stamp(); }
+    else if(b.classList.contains("backitem"))inkSfx.wood();
+    else inkSfx.paper();
+  },true);
+
+  /* ---------- modos: ícone desenhado + nota de página com voz ---------- */
+  var INK_ICONS={
+    waves:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 15c6-6 12-6 18 0s12 6 19-1"/><path d="M5 26c6-6 12-6 18 0s12 6 19-1"/><path d="M5 37c6-6 12-6 18 0s12 6 19-1"/></svg>',
+    infinite:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14 31c-6 0-9-3.4-9-7.2C5 19.6 8.4 16 13 16c7.5 0 14.5 15 22 15 4.6 0 8-3.4 8-7.4 0-4-3.6-7.6-8.4-7.6C27.4 16 20.6 31 14 31z"/></svg>',
+    pvp:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l24 26M34 6L10 32"/><path d="M30 36l6 6M18 36l-6 6M36 30l6-2M12 30l-6-2"/></svg>',
+    duel:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="7" y="7" width="13" height="13"/><rect x="28" y="7" width="13" height="13"/><rect x="7" y="28" width="13" height="13"/><path d="M28 28h6v6h-6zM38 35h3v6h-6M30 41h-2"/></svg>',
+    story:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14 8h24v30c0 2-2 4-4 4H14z"/><path d="M14 8c-3 0-5 2.4-5 5.4S11 19 14 19M20 18h12M20 25h12M20 32h8"/></svg>',
+    team:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="17" cy="19" r="9"/><circle cx="32" cy="19" r="9"/><path d="M13.5 17.5h.1M20.5 17.5h.1M28.5 17.5h.1M35.5 17.5h.1M8 40c2-6 6-9 9-9s7 3 9 9M23 40c2-6 6-9 9-9s7 3 9 9"/></svg>',
+    duel2:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="13" cy="14" r="5"/><circle cx="35" cy="14" r="5"/><circle cx="13" cy="34" r="5"/><circle cx="35" cy="34" r="5"/><path d="M20 24h8M24 20v8"/></svg>',
+    training:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="11" r="5"/><path d="M24 16v13M12 21h24M24 29l-7 12M24 29l7 12M10 44h28"/></svg>',
+    tutorial:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 24c6-9 12-13 19-13s13 4 19 13c-6 9-12 13-19 13S11 33 5 24z"/><circle cx="24" cy="24" r="6"/></svg>'
+  };
+  var MODE_NOTES={
+    waves:["ONDAS","Elas vêm em bandos. Não deixe encurralar.",
+      "Cinco ondas e, no fim, o Vórtice. Respire entre uma e outra — a cidade não respira por você."],
+    infinite:["INFINITO","Sem fim. Só até onde você aguenta.",
+      "Cartas, eventos e um recorde esperando para ser quebrado. O seu, de preferência."],
+    pvp:["PvP","Um contra um. Sem desculpa, sem plateia.",
+      "Melhor de três contra um rival que aprende o seu ritmo. Mude o ritmo."],
+    duel:["DUELO POR CÓDIGO","Dois celulares, um Wi-Fi, nenhuma piedade.",
+      "Mostre o QR, leia a resposta e resolvam isso como gente grande: no combo."],
+    story:["HISTÓRIA","Seis selos racharam. O sétimo está chamando pelo seu nome.",
+      "Ecos do Sétimo Selo: seis rotas, três capítulos cada, e um nome que foi apagado por um motivo."],
+    team:["2 CONTRA 2","Você e um parceiro. Eles são dois também.",
+      "Cubra o parceiro, puna quem forçar a barra e não lute sozinho no meio dos dois."],
+    duel2:["2 CONTRA 2 ONLINE","Quatro pessoas. Quatro celulares. Uma sala.",
+      "O anfitrião convida um por vez pelo QR. Equipe fechada, melhor de três, revanche se os quatro toparem."],
+    training:["TREINO","O boneco não revida. Aproveite.",
+      "Teste combo, defesa, parry e Domínio sem timer e sem derrota. O painel abre quando quiser."],
+    tutorial:["TUTORIAL","Quinze passos e você luta de verdade.",
+      "Bater, combar, curar, defender e liberar o Domínio — com recompensa no fim. Dá para pular."]
+  };
+  var modeNote=null;
+  function setModeNote(mode){
+    var n=MODE_NOTES[mode]; if(!n||!modeNote)return;
+    modeNote.innerHTML="<b>"+n[0]+"</b>“"+n[1]+"”<br>"+n[2];
+  }
+  (function(){
+    var row=$("moderow"); if(!row)return;
+    var cards=row.querySelectorAll(".modecard");
+    for(var i=0;i<cards.length;i++){
+      (function(card){
+        var mode=card.getAttribute("data-mode");
+        var name=card.querySelector(".mname");
+        if(name&&INK_ICONS[mode]&&!card.querySelector(".micon2")){
+          var s=document.createElement("span");
+          s.className="micon2"; s.setAttribute("aria-hidden","true");
+          s.innerHTML=INK_ICONS[mode];
+          name.insertBefore(s,name.firstChild);
+        }
+        card.addEventListener("mouseenter",function(){setModeNote(mode);});
+        card.addEventListener("focus",function(){setModeNote(mode);});
+        card.addEventListener("click",function(){setModeNote(mode);});
+      })(cards[i]);
+    }
+    modeNote=document.createElement("div");
+    modeNote.id="modenote"; modeNote.setAttribute("aria-live","polite");
+    row.parentNode.insertBefore(modeNote,row.nextSibling);
+    setModeNote(typeof selectedMode!=="undefined"?selectedMode:"waves");
+  })();
+
+  /* ---------- pincelada ao entrar na luta ---------- */
+  var wipe=document.createElement("div"); wipe.id="inkwipe";
+  wipe.setAttribute("aria-hidden","true"); document.body.appendChild(wipe);
+  function inkWipe(){
+    if(typeof reducedMotion!=="undefined"&&reducedMotion)return;
+    wipe.classList.remove("go"); void wipe.offsetWidth;
+    wipe.classList.add("go");
+    setTimeout(function(){wipe.classList.remove("go");},580);
+  }
+  ["playbtn","tutoffer-start","againbtn"].forEach(function(id){
+    var el=$(id); if(el)el.addEventListener("click",inkWipe);
+  });
+
+  /* ---------- resultado: frase com voz + nota carimbada em cera ---------- */
+  (function(){
+    var end=$("endscreen"),title=$("endtitle"),seal=$("endseal");
+    if(!end||!title)return;
+    var phrase=document.createElement("div"); phrase.id="endphrase";
+    title.parentNode.insertBefore(phrase,title.nextSibling);
+    var stampWrap=document.createElement("div"); stampWrap.id="endstampwrap";
+    if(seal&&seal.parentNode)seal.parentNode.insertBefore(stampWrap,seal.nextSibling);
+    function syncEnd(){
+      if(end.classList.contains("hidden"))return;
+      var won=(typeof G!=="undefined"&&G.mode==="victory");
+      var t=title.textContent||"";
+      phrase.textContent=won?"O selo aguenta mais uma noite.":
+        (/recorde/i.test(($("endstats")||{}).textContent||"")&&
+         typeof G!=="undefined"&&G.gameMode==="infinite"
+          ?"Caiu de pé. O recorde ficou."
+          :"A cidade fica com seu nome por hoje.");
+      if(/capítulo/i.test(t))phrase.textContent="Um selo a menos. Faltam os outros.";
+      var stats=($("endstats")||{}).textContent||"";
+      var m=stats.match(/Nota\s+([SABCD])/);
+      stampWrap.innerHTML=m
+        ?'<span class="waxstamp"><span>'+m[1]+'<small>NOTA</small></span></span>'
+        :"";
+      if(m)inkSfx.stamp();
+    }
+    if(window.MutationObserver){
+      new MutationObserver(syncEnd).observe(end,
+        {attributes:true,attributeFilter:["class"]});
+      new MutationObserver(syncEnd).observe(title,
+        {childList:true,characterData:true,subtree:true});
+    }
+  })();
+
+  /* ---------- tambor no LUTEM, sino no exorcismo ---------- */
+  if(typeof showBanner==="function"){
+    var _origBanner=showBanner;
+    showBanner=function(text,dur,cls){
+      _origBanner(text,dur,cls);
+      if(/LUTEM|ROUND/i.test(text||""))inkSfx.drum();
+      else if(/Exorcizado/i.test(text||""))inkSfx.bell();
+    };
+  }
+
+  /* ---------- hit-stop por peso do golpe ---------- */
+  if(typeof damageEnemy==="function"){
+    var _origDamageEnemy=damageEnemy;
+    damageEnemy=function(e,dmg,knockDir,knockPower,big,opts){
+      var hpBefore=e?e.hp:null;
+      _origDamageEnemy(e,dmg,knockDir,knockPower,big,opts);
+      if(!e||hpBefore===null||e.hp===hpBefore)return;
+      if(opts&&opts.quiet)return;
+      var hs=dmg>=16?0.075:(dmg>=10?0.05:(dmg>=6?0.035:0));
+      if(big)hs=Math.max(hs,0.075);
+      if(e.hp<=0)hs=Math.max(hs,0.11);
+      if(hs>0&&typeof G!=="undefined")G.hitStop=Math.max(G.hitStop,hs);
+      if(big&&typeof G!=="undefined")G.shake=Math.max(G.shake,0.18);
+    };
+  }
+
+  /* ---------- luz e céu na paleta de tinta ---------- */
+  try{
+    if(typeof SKY_NORMAL!=="undefined")SKY_NORMAL.set(0x14101A);
+    if(typeof SKY_HORIZON_NORMAL!=="undefined")SKY_HORIZON_NORMAL.set(0x2A1F38);
+    if(typeof scene!=="undefined"){
+      scene.background.set(0x14101A);
+      if(scene.fog)scene.fog.color.set(0x1D1626);
+    }
+    if(typeof hemiLight!=="undefined"){
+      hemiLight.color.set(0xCFC2E4); hemiLight.groundColor.set(0x2A1F33);
+    }
+    if(typeof moonLight!=="undefined")moonLight.color.set(0xEDE3C8);
+  }catch(e){}
+
+  /* ---------- cinzas flutuando (1 chamada de desenho) ---------- */
+  var ash=null,ashBase=null,ashPhase=null,ashCount=240,ashT=0;
+  try{
+    var pos=new Float32Array(ashCount*3);
+    ashBase=new Float32Array(ashCount*3); ashPhase=new Float32Array(ashCount);
+    for(var i=0;i<ashCount;i++){
+      ashBase[i*3]=rand(-17,17); ashBase[i*3+1]=rand(0.2,7.5);
+      ashBase[i*3+2]=rand(-17,17); ashPhase[i]=rand(0,TAU);
+      pos[i*3]=ashBase[i*3]; pos[i*3+1]=ashBase[i*3+1]; pos[i*3+2]=ashBase[i*3+2];
+    }
+    var geo=new THREE.BufferGeometry();
+    geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+    ash=new THREE.Points(geo,new THREE.PointsMaterial({
+      color:0xE8DFC8,size:0.075,map:GLOW_TEX,transparent:true,opacity:0.34,
+      depthWrite:false}));
+    ash.frustumCulled=false; ash.renderOrder=8;
+    scene.add(ash);
+  }catch(e){ ash=null; }
+
+  /* ---------- diagnóstico só em Configurações ---------- */
+  var diagEl=null,diagT=0;
+  (function(){
+    var info=$("settings-app-info"); if(!info||!info.parentNode)return;
+    diagEl=document.createElement("div");
+    diagEl.className="qinfo"; diagEl.id="inkdiag";
+    info.parentNode.insertBefore(diagEl,info.nextSibling);
+  })();
+
+  /* ---------- atualização da camada ---------- */
+  if(typeof extUpdate==="function"){
+    var _origExtUpdateInk=extUpdate;
+    extUpdate=function(dt,rawDt){
+      _origExtUpdateInk(dt,rawDt);
+      var step=(typeof rawDt==="number"&&rawDt>0)?rawDt:dt;
+      if(ash){
+        var lite=(typeof qualityMode!=="undefined"&&qualityMode==="perf")||
+          (typeof adaptLevel!=="undefined"&&adaptLevel>=4);
+        ash.visible=!lite;
+        if(!lite&&step>0){
+          ashT+=step;
+          var p=ash.geometry.attributes.position.array;
+          for(var i=0;i<ashCount;i++){
+            var ph=ashPhase[i];
+            p[i*3]=ashBase[i*3]+Math.sin(ashT*0.24+ph)*0.9;
+            p[i*3+1]=ashBase[i*3+1]+Math.sin(ashT*0.17+ph*1.7)*0.55;
+            p[i*3+2]=ashBase[i*3+2]+Math.cos(ashT*0.2+ph)*0.9;
+          }
+          ash.geometry.attributes.position.needsUpdate=true;
+        }
+      }
+      if(diagEl&&typeof renderer!=="undefined"&&renderer.info){
+        diagT-=step||0;
+        var scr=$("screen-settings");
+        if(diagT<=0&&scr&&scr.classList.contains("on")){
+          diagT=1;
+          var r=renderer.info.render;
+          diagEl.textContent="Diagnóstico: "+r.calls+" chamadas de desenho · "+
+            Math.round(r.triangles/1000)+" mil triângulos (some fora de Configurações).";
+        }
+      }
+    };
+  }
+})();
+
 </script>
 </body>
 </html>
